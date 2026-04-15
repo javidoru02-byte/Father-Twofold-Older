@@ -6,10 +6,12 @@
  */
 
 function fatherOlder(fatherAge, sonAge) {
-  if (fatherAge < 0 || sonAge < 0) {
-    return 0;
+  if (fatherAge < 0 || sonAge < 0 || fatherAge < sonAge + 15) {
+    return NaN;
   }
-  return 2 * sonAge - fatherAge;
+  let answer = fatherAge - 2 * sonAge;
+
+  return answer;
 }
 
 /**
@@ -32,23 +34,21 @@ function getYearWord(n) {
   }
 }
 
-const FATHERAGE = Number(prompt("Введіть вік батька: "));
-const SONAGE = Number(prompt("Введіть вік сина: "));
+const FATHERAGE = 50;
+const SONAGE = 20;
 
-let years = fatherOlder(FATHERAGE, SONAGE);
+const YEARS = fatherOlder(FATHERAGE, SONAGE);
 
-if (FATHERAGE >= SONAGE + 15) {
-  if (years > 0) {
-    console.log(
-      `Батько був вдвічі старшим за сина ${years}  ${getYearWord(years)} тому`,
-    );
-  } else if (years < 0) {
-    console.log(
-      `Батько буде вдвічі старшим за сина через ${Math.abs(years)} ${getYearWord(years)}`,
-    );
-  } else {
-    console.log("Батько уже вдвічі старший за сина");
-  }
+if (isNaN(YEARS)) {
+  console.log("Введені неправильні дані");
+} else if (YEARS > 0) {
+  console.log(
+    `Батько буде вдвічі старшим за сина через ${Math.abs(YEARS)} ${getYearWord(YEARS)}`,
+  );
+} else if (YEARS < 0) {
+  console.log(
+    `Батько був вдвічі старшим за сина ${YEARS} ${getYearWord(YEARS)} тому`,
+  );
 } else {
-  console.log("Введені не правильні дані");
+  console.log("Батько вже вдвічі старший за сина");
 }
